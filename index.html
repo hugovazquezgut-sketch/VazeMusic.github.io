@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portafolio Musical</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #111;
+            color: white;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #000;
+            padding: 15px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .5);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            background: #ff4d00;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            background: #ff7b00;
+            transform: translateY(-2px);
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background:
+                linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, .7)),
+                url("https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            width: 180px;
+            max-width: 40vw;
+            animation: flotar 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px #ff4d00);
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        header h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            max-width: 700px;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: #ff4d00;
+            padding: 15px 30px;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #ff7b00;
+        }
+
+        section {
+            padding: 90px 10%;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ff7b00;
+        }
+
+        .presentacion {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #ff4d00;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+        }
+
+        .card a:hover {
+            background: #ff7b00;
+        }
+
+        .youtube {
+            display: flex;
+            justify-content: center;
+        }
+
+        .youtube iframe {
+            width: 100%;
+            max-width: 900px;
+            height: 500px;
+            border: none;
+            border-radius: 15px;
+        }
+
+        .proyecto iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .redes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .redes a {
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            color: white;
+            transition: .3s;
+        }
+
+        .instagram {
+            background: #E1306C;
+        }
+
+        .tiktok {
+            background: #000;
+            border: 2px solid white;
+        }
+
+        .redes a:hover {
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background: #000;
+            padding: 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .video-presentacion {
+            display: flex;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .video-presentacion {
+            display: flex;
+            justify-content: center;
+            margin: 25px auto;
+        }
+
+        .video-card {
+            width: 100%;
+            max-width: 300px;
+            /* 🔥 más pequeño */
+            background: #1e1e1e;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 77, 0, .4);
+            box-shadow: 0 0 15px rgba(255, 77, 0, .2);
+            text-align: center;
+        }
+
+        .video-card h3 {
+            color: #ff4d00;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .video-card video {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            /* 🔥 controla altura */
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .beats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .beat-card {
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 77, 0, .25);
+        }
+
+        .beat-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .beat-card h3 {
+            color: #ff4d00;
+            margin-bottom: 10px;
+        }
+
+        audio {
+            width: 100%;
+        }
+
+        /* 🔥 ONDA DE AUDIO */
+        .wave {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 3px;
+            height: 40px;
+            margin-top: 10px;
+        }
+
+        .wave span {
+            width: 4px;
+            height: 10px;
+            background: #ff4d00;
+            border-radius: 2px;
+            animation: none;
+        }
+
+        /* animación cuando suena */
+        .beat-card.playing .wave span {
+            animation: wave 1s infinite ease-in-out;
+        }
+
+        .beat-card.playing .wave span:nth-child(2) {
+            animation-delay: .1s;
+        }
+
+        .beat-card.playing .wave span:nth-child(3) {
+            animation-delay: .2s;
+        }
+
+        .beat-card.playing .wave span:nth-child(4) {
+            animation-delay: .3s;
+        }
+
+        .beat-card.playing .wave span:nth-child(5) {
+            animation-delay: .4s;
+        }
+
+        .beat-card.playing .wave span:nth-child(6) {
+            animation-delay: .3s;
+        }
+
+        .beat-card.playing .wave span:nth-child(7) {
+            animation-delay: .2s;
+        }
+
+        .beat-card.playing .wave span:nth-child(8) {
+            animation-delay: .1s;
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                height: 10px;
+            }
+
+            50% {
+                height: 35px;
+            }
+        }
+
+
+        @media(max-width:768px) {
+
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            .youtube iframe {
+                height: 250px;
+            }
+
+            .proyecto iframe {
+                height: 200px;
+            }
+
+            .logo {
+                width: 130px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#sobre-mi">Sobre Mí</a></li>
+            <li><a href="#beats">Beats</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#youtube">YouTube</a></li>
+            <li><a href="#redes">Redes</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio">
+
+        <div class="contenido-header">
+
+            <div class="logos">
+                <img src="VazeLogo transparente.png" alt="Logo 1" class="logo">
+                <img src="EBH.png" alt="Logo 2" class="logo">
+            </div>
+
+            <h1>DJ y Productor</h1>
+
+            <p>
+                Hola soy VAZE productor de León Guanajuato con 5 años de experiencia
+                en producción musical especializado en el género urbano.
+            </p>
+
+
+
+            <a href="#beats" class="btn">
+                Escuchar Beats
+            </a>
+
+        </div>
+
+    </header>
+
+    <section id="sobre-mi">
+
+
+
+        <!-- VIDEO DE PRESENTACIÓN -->
+        <div class="video-presentacion">
+
+            <div class="video-card">
+
+                <h3>Video de presentación</h3>
+
+                <video controls>
+                    <source src="vd instagram-1.mp4" type="video/mp4">
+                    Tu navegador no soporta el video.
+                </video>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="beats">
+
+        <h2>Mis Beats</h2>
+
+        <div class="beats-grid">
+
+            <div class="beat-card">
+
+
+                <h3>Beat Boombap</h3>
+
+                <audio controls onplay="activar(this)" onpause="pausar(this)">
+                    <source src="beat 4.wav" type="audio/wav">
+                </audio>
+
+                <div class="wave">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+            </div>
+
+            <div class="beat-card">
+
+
+                <h3>Beat Reggaetón</h3>
+
+                <audio controls onplay="activar(this)" onpause="pausar(this)">
+                    <source src="Beat 2 - 95.wav" type="audio/wav">
+                </audio>
+
+                <div class="wave">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="proyectos">
+
+        <h2>Proyectos Realizados</h2>
+
+        <div class="grid">
+
+            <div class="card proyecto">
+
+                <h3>Proyecto #1</h3>
+
+            <iframe
+                src="https://www.youtube.com/embed/g01INIU2Kew"
+                width="560"
+                height="315"
+                allowfullscreen>
+            </iframe>
+                <p>
+                    Producción musical, mezcla y masterización.
+                </p>
+
+
+
+            </div>
+
+            <div class="card proyecto">
+
+                <h3>Proyecto #2</h3>
+
+                <iframe
+                src="https://www.youtube.com/embed/_FHZr83sIeg"
+                width="560"
+                height="315"
+                allowfullscreen>
+            </iframe>
+
+                <p>
+                    Beat exclusivo y dirección musical.
+                </p>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="youtube">
+
+        <h2>Mi Canal de YouTube</h2>
+
+        <div class="youtube">
+
+            <iframe
+            src="https://www.youtube.com/embed/Au5eKsmVHWk"
+            allowfullscreen>
+        </iframe>
+
+        </div>
+
+    </section>
+
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/album/5cUGkouHuMr53683Zns9nP" width="100%" height="352"
+        frameborder="0" allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+
+    <section id="redes">
+
+        <h2>Redes Sociales</h2>
+
+        <div class="redes">
+
+            <a class="instagram" href="https://instagram.com/vazebeatsss" target="_blank">
+                Instagram
+            </a>
+
+            <a class="tiktok" href="https://tiktok.com/@vaze_beats" target="_blank">
+                TikTok
+            </a>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 | VAZE Music</p>
+    </footer>
+
+</body>
+
+</html>
